@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Think fast and test your general knowledge and technology skills with Rapid Fire."
+    />
+    <meta name="theme-color" content="#f5f6ff" />
+    <title>Rapid Fire – The Ultimate Quiz Challenge</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="site-header">
+        <a class="brand" href="#" aria-label="Rapid Fire home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path d="M13.2 2.8 5.7 13h5.1l-.5 8.2L18.3 11h-5.2l.1-8.2Z" fill="currentColor" />
+            </svg>
+          </span>
+          <span>RAPID <span class="brand-accent">FIRE</span></span>
+        </a>
+        <div class="header-note"><span class="live-dot"></span> A little challenge, a lot of fun</div>
+      </header>
+
+      <section class="screen welcome-screen" id="welcome-screen" aria-labelledby="welcome-title">
+        <div class="welcome-copy">
+          <div class="eyebrow"><span class="eyebrow-line"></span> THE ULTIMATE QUIZ CHALLENGE</div>
+          <h1 id="welcome-title">Think Fast.<br /><span>Answer Faster!</span></h1>
+          <p class="welcome-description">
+            Give your brain a quick workout. Take on a mix of general knowledge and tech questions,
+            one timed challenge at a time.
+          </p>
+
+          <div class="welcome-stats" aria-label="Quiz details">
+            <div class="welcome-stat">
+              <span class="stat-icon purple-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none"><path d="M5 4.8h14v14.4H5zM8 8h8M8 11.5h8M8 15h5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" /></svg>
+              </span>
+              <span><strong id="question-total">15 questions</strong><small>General + technology</small></span>
+            </div>
+            <div class="welcome-stat">
+              <span class="stat-icon blue-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8.3" stroke="currentColor" stroke-width="1.7" /><path d="M12 7v5l3.2 1.8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" /></svg>
+              </span>
+              <span><strong>15 seconds</strong><small>For every question</small></span>
+            </div>
+          </div>
+
+          <button class="button button-primary start-button" id="start-button" type="button">
+            Start the quiz
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+          </button>
+          <p class="best-score-line">Your best score <strong id="welcome-best-score">0</strong><span> / 15</span></p>
+        </div>
+
+        <div class="welcome-art" aria-hidden="true">
+          <div class="art-orbit orbit-one"></div>
+          <div class="art-orbit orbit-two"></div>
+          <div class="art-spark spark-one">✦</div>
+          <div class="art-spark spark-two">✧</div>
+          <div class="quiz-card-illustration">
+            <div class="illustration-top"><span></span><span></span><span></span><b>QUICK QUIZ</b></div>
+            <div class="illustration-body">
+              <div class="illustration-label">QUESTION 04 <span>00:12</span></div>
+              <div class="illustration-question">Ready to put your<br />knowledge to the test?</div>
+              <div class="illustration-option option-active"><i>✓</i> Let's do this!</div>
+              <div class="illustration-option"><i>B</i> Maybe later</div>
+              <div class="illustration-progress"><span></span></div>
+            </div>
+          </div>
+          <div class="floating-badge badge-bolt"><span>⚡</span></div>
+          <div class="floating-badge badge-score"><span>✦</span> Brain power</div>
+        </div>
+      </section>
+
+      <section class="screen quiz-screen" id="quiz-screen" aria-labelledby="question-text" hidden>
+        <div class="quiz-heading">
+          <div>
+            <div class="eyebrow"><span class="eyebrow-line"></span> YOUR CHALLENGE</div>
+            <h1>Make it count.</h1>
+          </div>
+          <div class="score-pill" aria-live="polite">
+            <span class="score-star" aria-hidden="true">✦</span>
+            <span>Score <strong id="current-score">0</strong></span>
+          </div>
+        </div>
+
+        <article class="question-card">
+          <div class="question-meta">
+            <span id="question-counter">Question 1 of 15</span>
+            <div class="timer" id="timer" role="timer" aria-label="15 seconds remaining">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="13" r="8" stroke="currentColor" stroke-width="1.8" /><path d="M9 2.8h6M12 5v2m0 2v4l2.5 1.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
+              <span id="timer-value">15</span><span class="timer-unit">sec</span>
+            </div>
+          </div>
+          <div class="progress-track" role="progressbar" aria-label="Quiz progress" aria-valuemin="0" aria-valuemax="15" aria-valuenow="0" id="progress-track">
+            <span class="progress-fill" id="progress-fill"></span>
+          </div>
+          <h2 id="question-text" tabindex="-1"></h2>
+          <div class="options-list" id="options-list" aria-label="Answer choices"></div>
+          <div class="feedback-message" id="feedback-message" role="status" aria-live="polite"></div>
+        </article>
+        <p class="quiz-hint"><span aria-hidden="true">✦</span> Choose the best answer before time runs out</p>
+      </section>
+
+      <section class="screen results-screen" id="results-screen" aria-labelledby="results-title" hidden>
+        <div class="results-card">
+          <div class="results-icon" aria-hidden="true">
+            <svg viewBox="0 0 48 48" fill="none"><path d="M14 7h20v7a10 10 0 0 1-20 0V7Z" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" /><path d="M14 11H8v3a8 8 0 0 0 8 8m18-11h6v3a8 8 0 0 1-8 8M24 24v9m-8 7h16m-13-7h10l3 7H16l3-7Z" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+          </div>
+          <div class="eyebrow results-eyebrow"><span class="eyebrow-line"></span> QUIZ COMPLETE <span class="eyebrow-line"></span></div>
+          <h1 id="results-title" tabindex="-1">Look at you go!</h1>
+          <p class="results-message" id="results-message"></p>
+
+          <div class="final-score">
+            <span>YOUR SCORE</span>
+            <strong><b id="final-score">0</b><i> / 15</i></strong>
+            <div class="accuracy-label"><span id="accuracy-value">0%</span> accuracy</div>
+          </div>
+
+          <div class="results-stats">
+            <div class="result-stat correct-stat"><span class="result-stat-icon">✓</span><strong id="correct-count">0</strong><small>Correct</small></div>
+            <div class="result-stat wrong-stat"><span class="result-stat-icon">×</span><strong id="wrong-count">0</strong><small>Incorrect</small></div>
+            <div class="result-stat unanswered-stat"><span class="result-stat-icon">–</span><strong id="unanswered-count">0</strong><small>Unanswered</small></div>
+          </div>
+
+          <div class="result-best-score">
+            <span class="best-score-star" aria-hidden="true">✦</span>
+            <span>Your all-time best</span>
+            <strong id="results-best-score">0 / 15</strong>
+          </div>
+
+          <div class="result-actions">
+            <button class="button button-primary" id="restart-button" type="button">Play again <span aria-hidden="true">↻</span></button>
+            <button class="button button-secondary" id="home-button" type="button">Back to home</button>
+          </div>
+        </div>
+      </section>
+
+      <footer class="site-footer">
+        <span>Made for curious minds</span>
+        <span class="footer-divider">·</span>
+        <span>Think fast. Have fun.</span>
+      </footer>
+    </main>
+  </body>
+</html>
